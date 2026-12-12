@@ -1,22 +1,83 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arguments to Fists — a philosopher fighting game</title>
+    <meta
+      name="description"
+      content="A pixel arcade fighter where ten famous philosophers argue first and punch later. Each one fights with a special power born from their own philosophy."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Arguments to Fists — a philosopher fighting game" />
+    <meta
+      property="og:description"
+      content="Ten philosophers. Three fights. Every match starts as an argument and ends in a fistfight. Pick Socrates, Diogenes, Nietzsche, Kant or seven more and settle it in the agora."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0a0810;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: system-ui, sans-serif;
+      }
+      #app {
+        position: relative;
+        line-height: 0;
+      }
+      #game {
+        display: block;
+        width: min(100vw, calc(100vh * 16 / 9));
+        height: auto;
+        image-rendering: pixelated;
+        background: #000;
+        touch-action: none;
+      }
+      /* Touch controls: hidden unless the device has a coarse pointer. */
+      #app button {
+        display: none;
+      }
+      body.touch #app button {
+        display: block;
+        position: fixed;
+        z-index: 20;
+        width: 56px;
+        height: 56px;
+        border: 2px solid #4a4258;
+        border-radius: 10px;
+        background: rgba(28, 22, 32, 0.55);
+        color: #f4f0e6;
+        font: 700 15px/1 system-ui, sans-serif;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      body.touch #app button:active {
+        background: rgba(248, 224, 112, 0.35);
+      }
+      body.touch .tl { left: 12px; bottom: 76px; }
+      body.touch .tr { left: 80px; bottom: 76px; }
+      body.touch .tu { left: 46px; bottom: 144px; }
+      body.touch .tp { right: 80px; bottom: 76px; }
+      body.touch .tk { right: 12px; bottom: 76px; }
+      body.touch .ts { right: 46px; bottom: 144px; }
+    </style>
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
+    <advent-badge day="12" name="Philosophers fighting"></advent-badge>
     <main id="app"></main>
   </body>
 </html>

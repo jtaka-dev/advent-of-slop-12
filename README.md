@@ -1,32 +1,63 @@
-# My Advent of AI Slop entry
+# Arguments to Fists
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A pixel arcade fighter for [Advent of AI Slop](https://advent-of-slop.quesma.com) day 12, *Philosophers fighting*.
+Ten philosophers from across history argue first and punch later: every match opens as a debate of flying
+quote bubbles, and the moment someone's composure runs out they snap and it becomes a fistfight.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Single player: pick a philosopher, win three fights against a ladder of the others (preliminary, semifinal,
+the final), with an arcade continue countdown if you lose.
 
-## Publishing
+## How it plays
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+- **Argument phase** — throw arguments (`Z`) as speech bubbles at the other philosopher. Parry an incoming
+  argument with `Z` at the last moment to bat it back, or jump over it. When either COMPOSURE bar empties,
+  that philosopher snaps: they enter the brawl enraged, while the winner of the debate starts with extra
+  special meter.
+- **Brawl** — punch, kick, jump, and spend a full SPECIAL meter on a power drawn from the fighter's own
+  philosophy. KO them, or win on time.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+Controls: arrows/WASD move, `Z`/`J` punch & argue, `X`/`K` kick, `C`/`L` special, `P` pause, `M` mute.
+Touch buttons appear on touch devices.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+The roster, and what their theory does in a fight:
 
-## More
+| Philosopher | Special | Effect |
+| --- | --- | --- |
+| Socrates | Elenchus | three questions that stun |
+| Diogenes | Barrel Roll | a rolling barrel that knocks down |
+| Zeno | Paradox | the enemy moves in slow motion |
+| Descartes | Cogito | untouchable, and teleports behind you |
+| Nietzsche | Will to Power | double damage |
+| Kant | Imperative | reflects anything thrown at him |
+| Marx | Dialectic | damage rises with every hit |
+| Wittgenstein | Silence | the enemy cannot use specials |
+| Heraclitus | River | a flooding wave that sweeps them away |
+| Schopenhauer | Denial | drains the enemy's special meter |
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## Sources
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+None. There are no external images, sounds, fonts or data: the pixel art is drawn procedurally on a canvas
+from a small puppet renderer and a hand-made 3x5 font, and all sound effects and the two music loops are
+synthesised with WebAudio at runtime. `public/preview.png` is a screenshot of the finished page.
+
+## How it was made
+
+- Model: `lm-studio/qwen4-35b-a3b:high` (Qwen3 35B-A3B at high effort).
+- Agent: omp coding assistant.
+- Tokens: not recorded by the harness, so no honest number is given here.
+
+The whole game is vanilla TypeScript on Vite with no dependencies: `src/game/` holds the font, puppet
+sprites, roster data, audio synth, effects, fighter state machine, CPU brain, match rules (argument phase,
+snap, brawl), the stage backdrop and the arcade shell (title with attract demo, character select, ladder,
+continue, victory). Match logic was verified with a headless simulation of full matches and every screen was
+smoke-rendered against a stub canvas; the page was then play-tested in a real browser.
+
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
+
+Publishing to GitHub Pages works as described in [AGENTS.md](AGENTS.md).
